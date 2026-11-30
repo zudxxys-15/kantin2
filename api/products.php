@@ -1,0 +1,1 @@
+<?php require_once __DIR__.'/../config/database.php'; try { $rows=db()->query("SELECT p.id,p.name,p.price,p.image,p.is_available,c.name category,c.slug category_slug FROM products p JOIN categories c ON c.id=p.category_id ORDER BY c.sort_order,p.name")->fetchAll(); json_response(['products'=>$rows]); } catch(Throwable $e) { json_response(['error'=>'Menu gagal dimuat.'],500); }
